@@ -11,6 +11,12 @@ jobs:
         with:
           flutter-version: '3.22.0'
           channel: 'stable'
+      - run: |
+          cp lib/main.dart /tmp/main.dart
+          cp pubspec.yaml /tmp/pubspec.yaml
+          flutter create . --project-name jarvis_pro --org com.mikey.jarvis --platforms android --overwrite
+          cp /tmp/main.dart lib/main.dart
+          cp /tmp/pubspec.yaml pubspec.yaml
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
